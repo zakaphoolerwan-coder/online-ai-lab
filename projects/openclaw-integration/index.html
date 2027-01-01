@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenClaw AI Integration — ONLINE AI LAB</title>
+<link rel="icon" href="../../assets/logo.svg"><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><header><nav><a href="../../index.html">Home</a><a href="../../demos/index.html">Demos</a><a href="../../docs/PROJECT-REGISTER.md">Project Register</a><a href="https://github.com/zakaphoolerwan-coder">GitHub</a></nav>
+<h1>OpenClaw AI Integration</h1></header><main>
+<p><span class="badge">Active — integration verified; simulator below is illustrative</span></p>
+<div class="card"><h2>Device connectivity simulator</h2>
+<label>Device <select id="dev"><option>Laptop dashboard</option><option>iPhone PWA (tailnet)</option><option>Chrome extension</option></select></label>
+<label><input type="checkbox" id="net" checked> Private network ON</label>
+<label><input type="checkbox" id="gw" checked> Gateway running</label>
+<button onclick="test()">Test connection</button><div class="log" id="log">Ready.</div></div>
+<div class="card"><h2>Security controls</h2><ul><li>Loopback bind + token authentication</li><li>Tailnet-only Serve, never public Funnel</li><li>Scopes: operator.read / write / approvals — no operator.admin</li><li>Approval-gated sensitive actions</li></ul></div>
+<script>function test(){const ok=document.getElementById('net').checked&&document.getElementById('gw').checked;
+document.getElementById('log').textContent=document.getElementById('dev').value+': '+(ok?'CONNECTED (simulated) — auth verified same-origin':'NOT CONNECTED — check network/gateway (honest state, no fake connection)');}</script>
+</main>
+<footer class="mut">ONLINE AI LAB — Muhammad Zaka Ur Rehman, Karachi, Pakistan. Synthetic demo data only; no backend, no secrets, no confidential information.</footer></body></html>
