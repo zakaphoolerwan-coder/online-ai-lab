@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Intelligent HSE Dashboards — ONLINE AI LAB</title>
+<link rel="icon" href="../../assets/logo.svg"><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><header><nav><a href="../../index.html">Home</a><a href="../../demos/index.html">Demos</a><a href="../../docs/PROJECT-REGISTER.md">Project Register</a><a href="https://github.com/zakaphoolerwan-coder">GitHub</a></nav>
+<h1>Intelligent HSE Dashboards</h1></header><main>
+<p><span class="badge">Synthetic data — not project statistics</span></p>
+<div class="grid"><div class="card"><h3>Inspections</h3><p style="font-size:2em">128</p></div>
+<div class="card"><h3>Actions closed</h3><p style="font-size:2em">86%</p></div>
+<div class="card"><h3>Training completion</h3><p style="font-size:2em">92%</p></div>
+<div class="card"><h3>Near misses reported</h3><p style="font-size:2em">17</p></div></div>
+<div class="card"><h2>Monthly inspections vs actions closed</h2><canvas id="c" width="900" height="320" style="width:100%"></canvas></div>
+<script>const x=document.getElementById('c').getContext('2d');const a=[12,18,15,22,20,26],b=[9,14,13,18,17,23],m=['Jul','Aug','Sep','Oct','Nov','Dec'];
+x.fillStyle='#9fb0d0';x.font='14px sans-serif';
+a.forEach((v,i)=>{x.fillStyle='#38bdf8';x.fillRect(60+i*140,300-v*10,44,v*10);x.fillStyle='#34d399';x.fillRect(108+i*140,300-b[i]*10,44,b[i]*10);x.fillStyle='#e8eefc';x.fillText(m[i],70+i*140,318)});
+x.fillStyle='#38bdf8';x.fillText('■ Inspections',60,24);x.fillStyle='#34d399';x.fillText('■ Actions closed',190,24);</script>
+</main>
+<footer class="mut">ONLINE AI LAB — Muhammad Zaka Ur Rehman, Karachi, Pakistan. Synthetic demo data only; no backend, no secrets, no confidential information.</footer></body></html>
