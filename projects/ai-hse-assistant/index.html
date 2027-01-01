@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>AI-powered HSE Assistant — ONLINE AI LAB</title>
+<link rel="icon" href="../../assets/logo.svg"><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><header><nav><a href="../../index.html">Home</a><a href="../../demos/index.html">Demos</a><a href="../../docs/PROJECT-REGISTER.md">Project Register</a><a href="https://github.com/zakaphoolerwan-coder">GitHub</a></nav>
+<h1>AI-powered HSE Assistant</h1></header><main>
+<p class="warn"><strong>Limitations:</strong> rule-based demo, not a qualified HSE professional. Safety-critical decisions require competent human verification and applicable law/standards.</p>
+<div class="card"><div class="log" id="chat">Assistant: Ask about PPE, excavation, working at height, toolbox talk, incident…</div>
+<input id="q" placeholder="Your HSE question" size="40" onkeydown="if(event.key==='Enter')ask()"><button onclick="ask()">Ask</button></div>
+<script>const kb=[[/ppe|helmet|gloves/i,'PPE is the last line of defence: eliminate/substitute/engineer/administrate first, then task-specific PPE with fit, training and inspection.'],
+[/excavat|trench/i,'Excavation: competent-person inspection, shoring/benching as designed, safe access, spoil away from edge, utility checks, permit where required.'],
+[/height|scaffold|ladder/i,'Work at height: plan, edge protection or fall arrest with anchor/rescue plan, inspected equipment, trained workers, weather limits.'],
+[/toolbox|tbt/i,'Toolbox talk: one topic, hazards + controls, crew questions, attendance record, supervisor sign-off.'],
+[/incident|investigat/i,'Incident: make safe, first aid, preserve scene, notify, investigate root causes, corrective actions with owners/dates, verify closure.']];
+function ask(){const q=document.getElementById('q').value;if(!q.trim())return;const hit=kb.find(([r])=>r.test(q));
+document.getElementById('chat').textContent+='\nYou: '+q+'\nAssistant: '+(hit?hit[1]:'No rule matched — escalate to a competent HSE person; do not guess on safety-critical matters.');
+document.getElementById('q').value=''}</script>
+</main>
+<footer class="mut">ONLINE AI LAB — Muhammad Zaka Ur Rehman, Karachi, Pakistan. Synthetic demo data only; no backend, no secrets, no confidential information.</footer></body></html>
