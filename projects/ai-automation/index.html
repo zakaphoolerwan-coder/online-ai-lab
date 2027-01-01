@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Automation Solutions — ONLINE AI LAB</title>
+<link rel="icon" href="../../assets/logo.svg"><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><header><nav><a href="../../index.html">Home</a><a href="../../demos/index.html">Demos</a><a href="../../docs/PROJECT-REGISTER.md">Project Register</a><a href="https://github.com/zakaphoolerwan-coder">GitHub</a></nav>
+<h1>AI Automation Solutions</h1></header><main>
+<div class="card"><h2>Workflow automation demo</h2>
+<input id="task" placeholder="Task e.g. Weekly HSE report" size="34"> <button onclick="add()">Add task</button>
+<button onclick="run()">Run workflow</button><ul id="list"></ul><div class="log" id="log">Idle.</div></div>
+<script>let tasks=['Collect inspection data','Draft report','Director approval','Publish'];
+function render(){document.getElementById('list').innerHTML=tasks.map((t,i)=>`<li>${t} <button onclick="tasks.splice(${i},1);render()">✕</button></li>`).join('')}render();
+function add(){const v=document.getElementById('task').value.trim();if(v){tasks.push(v);document.getElementById('task').value='';render()}}
+async function run(){const log=document.getElementById('log');log.textContent='';
+for(const t of tasks){log.textContent+='▶ '+t+' … ';await new Promise(r=>setTimeout(r,450));log.textContent+='done\n'}
+log.textContent+='✔ Workflow complete (demo, synthetic). Human approval step retained.'}</script>
+</main>
+<footer class="mut">ONLINE AI LAB — Muhammad Zaka Ur Rehman, Karachi, Pakistan. Synthetic demo data only; no backend, no secrets, no confidential information.</footer></body></html>
