@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Digital HSE Management System — ONLINE AI LAB</title>
+<link rel="icon" href="../../assets/logo.svg"><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><header><nav><a href="../../index.html">Home</a><a href="../../demos/index.html">Demos</a><a href="../../docs/PROJECT-REGISTER.md">Project Register</a><a href="https://github.com/zakaphoolerwan-coder">GitHub</a></nav>
+<h1>Digital HSE Management System</h1></header><main>
+<p><span class="badge">Experimental demo — synthetic data only</span></p>
+<div class="card"><h2>Modules</h2><p>Incident reporting · Inspections · Risk assessment / HIRA-JSA · Corrective actions · Toolbox talks · Training records · KPIs · Automated reporting</p></div>
+<div class="card"><h2>Incident register (synthetic)</h2><table id="tbl"><tr><th>ID</th><th>Type</th><th>Severity</th><th>Action</th><th>Status</th></tr>
+<tr><td>INC-001</td><td>Near miss</td><td>Low</td><td>Brief crew</td><td class="ok">Closed</td></tr>
+<tr><td>INC-002</td><td>Unsafe act</td><td>Medium</td><td>Retraining</td><td class="warn">Open</td></tr></table>
+<input id="nt" placeholder="New incident type"> <select id="ns"><option>Low</option><option>Medium</option><option>High</option></select>
+<button onclick="add()">Report incident</button></div>
+<div class="card"><h2>Risk assessment (5×5)</h2><label>Likelihood <input id="l" type="number" min="1" max="5" value="2"></label>
+<label>Severity <input id="s" type="number" min="1" max="5" value="4"></label><button onclick="risk()">Calculate</button><p id="r"></p></div>
+<script>let n=3;function add(){const t=document.getElementById('nt').value.trim();if(!t)return;
+document.getElementById('tbl').innerHTML+=`<tr><td>INC-00${n++}</td><td>${t}</td><td>${document.getElementById('ns').value}</td><td>Investigate</td><td class="warn">Open</td></tr>`;document.getElementById('nt').value=''}
+function risk(){const v=+document.getElementById('l').value*+document.getElementById('s').value;
+document.getElementById('r').textContent='Risk score '+v+' / 25 — '+(v>=15?'HIGH: stop & control before work':v>=8?'MEDIUM: controls + supervision':'LOW: monitor')+' (demo guidance, competent-person review required)';}</script>
+</main>
+<footer class="mut">ONLINE AI LAB — Muhammad Zaka Ur Rehman, Karachi, Pakistan. Synthetic demo data only; no backend, no secrets, no confidential information.</footer></body></html>
