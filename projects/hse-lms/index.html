@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>AI HSE Training and LMS — ONLINE AI LAB</title>
+<link rel="icon" href="../../assets/logo.svg"><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><header><nav><a href="../../index.html">Home</a><a href="../../demos/index.html">Demos</a><a href="../../docs/PROJECT-REGISTER.md">Project Register</a><a href="https://github.com/zakaphoolerwan-coder">GitHub</a></nav>
+<h1>AI HSE Training and LMS</h1></header><main>
+<p><span class="badge">Prototype — no accreditation or official certification claimed</span></p>
+<div class="card"><h2>Course catalogue</h2><ul><li>PPE Awareness (demo module below)</li><li>Working at Height — planned</li><li>Excavation Safety — planned</li></ul>
+<p>Progress: <strong id="prog">0%</strong></p></div>
+<div class="card"><h2>Quiz: PPE Awareness</h2><div id="quiz"></div><button onclick="grade()">Submit quiz</button><p id="res"></p></div>
+<script>const qs=[['PPE is which line of defence?',['First','Last'],1],['Damaged helmet should be…',['Replaced','Taped'],0],['Before use, PPE must be…',['Inspected','Ignored'],0]];
+document.getElementById('quiz').innerHTML=qs.map((q,i)=>`<p>${i+1}. ${q[0]}<br>`+q[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join(' ')+'</p>').join('');
+function grade(){let s=0;qs.forEach((q,i)=>{const v=document.querySelector(`input[name=q${i}]:checked`);if(v&&+v.value===q[2])s++});
+const pct=Math.round(s/qs.length*100);localStorage.setItem('lms-progress',pct);
+document.getElementById('prog').textContent=pct+'%';document.getElementById('res').textContent='Score '+s+'/'+qs.length+' ('+pct+'%) — demo completion record only, not a certificate.'}
+document.getElementById('prog').textContent=(localStorage.getItem('lms-progress')||0)+'%';</script>
+</main>
+<footer class="mut">ONLINE AI LAB — Muhammad Zaka Ur Rehman, Karachi, Pakistan. Synthetic demo data only; no backend, no secrets, no confidential information.</footer></body></html>
