@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Multi-Agent AI Collaboration — ONLINE AI LAB</title>
+<link rel="icon" href="../../assets/logo.svg"><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><header><nav><a href="../../index.html">Home</a><a href="../../demos/index.html">Demos</a><a href="../../docs/PROJECT-REGISTER.md">Project Register</a><a href="https://github.com/zakaphoolerwan-coder">GitHub</a></nav>
+<h1>Multi-Agent AI Collaboration</h1></header><main>
+<div class="card"><h2>Delegation workflow demo</h2><input id="goal" value="Prepare weekly HSE report" size="36">
+<button onclick="run()">Run collaboration</button><div class="log" id="log">Team: Coordinator · Research · Development · Documentation · QA · Human Director approval</div></div>
+<script>async function run(){const log=document.getElementById('log');const g=document.getElementById('goal').value;
+const steps=[['Coordinator','splits goal: '+g],['Research agent','gathers verified sources'],['Development agent','builds draft'],['Documentation agent','writes report'],['QA agent','checks facts/links'],['Human Director','APPROVAL required before publish']];
+log.textContent='';for(const[a,s]of steps){log.textContent+='▶ '+a+': '+s+' … ';await new Promise(r=>setTimeout(r,500));log.textContent+='done\n'}
+log.textContent+='✔ Workflow complete (demo). Nothing published without Director approval.'}</script>
+</main>
+<footer class="mut">ONLINE AI LAB — Muhammad Zaka Ur Rehman, Karachi, Pakistan. Synthetic demo data only; no backend, no secrets, no confidential information.</footer></body></html>
