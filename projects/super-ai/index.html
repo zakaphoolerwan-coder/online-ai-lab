@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>SUPER AI — ONLINE AI LAB</title>
+<link rel="icon" href="../../assets/logo.svg"><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><header><nav><a href="../../index.html">Home</a><a href="../../demos/index.html">Demos</a><a href="../../docs/PROJECT-REGISTER.md">Project Register</a><a href="https://github.com/zakaphoolerwan-coder">GitHub</a></nav>
+<h1>SUPER AI</h1></header><main>
+<p><span class="badge">Active — verified on Director's laptop; this public page is sanitised, no config/credentials</span></p>
+<div class="card"><h2>Sanitised Architecture</h2><div class="flow">
+<div class="box">Director (human approval)</div><span class="arrow">→</span><div class="box">Muse / Watch<br>Coordinator</div><span class="arrow">→</span>
+<div class="box">OpenClaw Gateway<br>loopback + token auth</div><span class="arrow">→</span><div class="box">Gemini model<br>customer's own key</div></div>
+<p class="mut">Private tailnet-only remote access (no public exposure). Elevated/browser execution disabled; sensitive actions approval-gated.</p></div>
+<div class="card"><h2>Verified status checklist (interactive)</h2><div id="checks"></div><p id="score"></p></div>
+<script>
+const items=[["Gateway health PASS (loopback)",1],["Exact SUPER_AI_OK reply verified",1],["Dashboard Connected",1],["Tailscale Serve active (tailnet-only)",1],["iPhone PWA test reachable",1],["AutoStart reboot verification",0],["Live voice conversation confirmed",0]];
+const c=document.getElementById('checks');
+items.forEach(([t,v],i)=>{c.innerHTML+=`<label style="display:block"><input type="checkbox" ${v?'checked':''} onchange="score()"> ${t}</label>`});
+function score(){const n=[...c.querySelectorAll('input')].filter(x=>x.checked).length;document.getElementById('score').textContent=n+' / '+items.length+' verified — remaining items honestly open.'}score();
+</script></main>
+<footer class="mut">ONLINE AI LAB — Muhammad Zaka Ur Rehman, Karachi, Pakistan. Synthetic demo data only; no backend, no secrets, no confidential information.</footer></body></html>
